@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Add Product</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>
+        Name:
+        <input type="text" name="name">
+    </p>
+
+    <p>
+        Weight:
+        <input type="number" step="0.01" name="weight">
+    </p>
+
+    <p>
+        Price:
+        <input type="number" step="0.01" name="price">
+    </p>
+
+    <button type="submit">
+        Save Product
+    </button>
+</form>
+
+<hr>
+
+<h2>Products</h2>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Weight</th>
+        <th>Price</th>
+    </tr>
+
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.weight }}</td>
+        <td>{{ product.price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
