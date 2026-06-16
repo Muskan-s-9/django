@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>Box Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 70%;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 15px;
+            border: 1px solid green;
+            background: #f0fff0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Create Order</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Dimensions</th>
+            <th>Weight</th>
+            <th>Quantity</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>
+                {{ product.length }}
+                ×
+                {{ product.width }}
+                ×
+                {{ product.height }}
+            </td>
+            <td>{{ product.weight }} kg</td>
+            <td>
+                <input
+                    type="number"
+                    name="product_{{ product.id }}"
+                    value="0"
+                    min="0"
+                >
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <button type="submit">
+        Recommend Box
+    </button>
+</form>
+
+{% if recommended_box %}
+<div class="result">
+    <h2>Recommended Box</h2>
+
+    <p>
+        <strong>Name:</strong>
+        {{ recommended_box.name }}
+    </p>
+
+    <p>
+        <strong>Dimensions:</strong>
+        {{ recommended_box.length }}
+        ×
+        {{ recommended_box.width }}
+        ×
+        {{ recommended_box.height }}
+    </p>
+
+    <p>
+        <strong>Max Weight:</strong>
+        {{ recommended_box.max_weight }} kg
+    </p>
+
+    <p>
+        <strong>Cost:</strong>
+        Rs {{ recommended_box.cost }}
+    </p>
+
+    <p>
+        <strong>Quantity:</strong>
+        {{ total_quantity }}
+    </p>
+
+    <p>
+        <strong>Total Cost:</strong>
+        {{ total_cost }} 
+    </p>
+</div>
+
+{% else %}
+    <h3>No suitable box found.</h3>
+    
+{% endif %}
+
+</body>
+</html>
+</body>
+</html>
